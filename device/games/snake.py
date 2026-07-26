@@ -1,8 +1,23 @@
 from games.snake_logic import SnakeGame
 
 
-CELL = 8
-TOP = 16
+CELL = 7
+LEFT = 10
+TOP = 20
+INITIAL_INTERVAL_MS = 185
+SPEEDUP_PER_POINT_MS = 3
+MIN_INTERVAL_MS = 95
+
+
+def _draw_border(display, board, game):
+    width = game.WIDTH * CELL
+    height = game.HEIGHT * CELL
+    left = LEFT - 1
+    top = TOP - 1
+    display.fill_rect(left, top, width + 2, 1, board.CYAN)
+    display.fill_rect(left, top + height + 1, width + 2, 1, board.CYAN)
+    display.fill_rect(left, top, 1, height + 2, board.CYAN)
+    display.fill_rect(left + width + 1, top, 1, height + 2, board.CYAN)
 
 
 def _draw(board, game):
@@ -10,15 +25,16 @@ def _draw(board, game):
     display.fill(board.BLACK)
     display.text("SNAKE", 2, 4, board.GREEN)
     display.text(str(game.score), 120, 4, board.WHITE)
+    _draw_border(display, board, game)
 
     if game.food:
         x, y = game.food
-        display.fill_rect(x * CELL, TOP + y * CELL, CELL - 1, CELL - 1, board.RED)
+        display.fill_rect(LEFT + x * CELL, TOP + y * CELL, CELL - 1, CELL - 1, board.RED)
 
     for index, point in enumerate(game.snake):
         x, y = point
         color = board.YELLOW if index == 0 else board.GREEN
-        display.fill_rect(x * CELL, TOP + y * CELL, CELL - 1, CELL - 1, color)
+        display.fill_rect(LEFT + x * CELL, TOP + y * CELL, CELL - 1, CELL - 1, color)
 
     if not game.alive:
         display.fill_rect(28, 49, 104, 30, board.BLUE)
@@ -51,7 +67,10 @@ def run(board):
                 game.turn(direction)
 
         now = board.ticks_ms()
-        interval = max(65, 145 - game.score * 4)
+        interval = max(
+            MIN_INTERVAL_MS,
+            INITIAL_INTERVAL_MS - game.score * SPEEDUP_PER_POINT_MS,
+        )
         if board.ticks_diff(now, last_step) >= interval:
             result = game.step()
             last_step = now
