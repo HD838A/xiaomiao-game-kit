@@ -35,6 +35,32 @@ class BreakoutGameTests(unittest.TestCase):
         self.assertEqual(before - 1, len(game.bricks))
         self.assertEqual(10, game.score)
 
+    def test_brick_hit_from_left_reverses_horizontal_direction(self):
+        game = BreakoutGame()
+        game.launched = True
+        game.bricks = {(1, 0), (7, 3)}
+        game.ball_x = 15
+        game.ball_y = game.BRICK_TOP + 1
+        game.ball_dx = 2
+        game.ball_dy = 0
+
+        self.assertEqual("brick", game.step())
+        self.assertEqual(-2, game.ball_dx)
+        self.assertEqual(0, game.ball_dy)
+
+    def test_brick_hit_from_right_reverses_horizontal_direction(self):
+        game = BreakoutGame()
+        game.launched = True
+        game.bricks = {(1, 0), (7, 3)}
+        game.ball_x = 39
+        game.ball_y = game.BRICK_TOP + 1
+        game.ball_dx = -2
+        game.ball_dy = 0
+
+        self.assertEqual("brick", game.step())
+        self.assertEqual(2, game.ball_dx)
+        self.assertEqual(0, game.ball_dy)
+
     def test_missing_ball_ends_game(self):
         game = BreakoutGame()
         game.launched = True

@@ -45,6 +45,23 @@ class BreakoutGame:
     def _overlap(ax, ay, aw, ah, bx, by, bw, bh):
         return ax < bx + bw and ax + aw > bx and ay < by + bh and ay + ah > by
 
+    def _bounce_off_brick(self, bx, by, bw, bh):
+        """Reverse the velocity axis for the brick face the ball entered."""
+        if self.ball_dx > 0 and self.ball_x + self.BALL_SIZE <= bx:
+            self.ball_dx = -abs(self.ball_dx)
+        elif self.ball_dx < 0 and self.ball_x >= bx + bw:
+            self.ball_dx = abs(self.ball_dx)
+        elif self.ball_dy > 0 and self.ball_y + self.BALL_SIZE <= by:
+            self.ball_dy = -abs(self.ball_dy)
+        elif self.ball_dy < 0 and self.ball_y >= by + bh:
+            self.ball_dy = abs(self.ball_dy)
+        else:
+            # A corner or already-overlapping hit: prefer the dominant motion.
+            if abs(self.ball_dx) > abs(self.ball_dy):
+                self.ball_dx = -self.ball_dx
+            else:
+                self.ball_dy = -self.ball_dy
+
     def step(self):
         if not self.alive or not self.launched:
             return "idle"
@@ -94,7 +111,9 @@ class BreakoutGame:
 
         if hit_brick is not None:
             self.bricks.remove(hit_brick)
-            self.ball_dy = -self.ball_dy
+            bx = hit_brick[0] * self.BRICK_W
+            by = self.BRICK_TOP + hit_brick[1] * self.BRICK_H
+            self._bounce_off_brick(bx, by, self.BRICK_W - 1, self.BRICK_H - 1)
             self.score += 10
             if not self.bricks:
                 self.alive = False
