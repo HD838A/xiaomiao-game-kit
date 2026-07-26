@@ -1,0 +1,4 @@
+interface:
+  display_name: "小喵掌机恢复"
+  short_description: "小喵掌机的安全恢复：全擦写、固件校验、游戏上传与验收流程"
+  default_prompt: "Use $xiaomiao-recover to safely restore the connected XiaoMiao handheld."

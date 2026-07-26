@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+dist/
+build/
+firmware/*.bin
+!firmware/README.md
+!firmware/ESP32_GENERIC-SPIRAM-20260406-v1.28.0.bin
+backups/
