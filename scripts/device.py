@@ -153,6 +153,25 @@ def _interrupt_to_repl(port):
         connection.close()
 
 
+def _hard_reset(port):
+    """Reset the ESP32 through the USB bridge without changing Flash."""
+    run(
+        [
+            sys.executable,
+            "-m",
+            "esptool",
+            "--chip",
+            "esp32",
+            "--port",
+            port,
+            "--baud",
+            "115200",
+            "--no-stub",
+            "chip_id",
+        ]
+    )
+
+
 def upload(args):
     require_module("mpremote")
     require_module("esptool")
@@ -174,21 +193,7 @@ def upload(args):
         and "__pycache__" not in path.parts
     )
 
-    run(
-        [
-            sys.executable,
-            "-m",
-            "esptool",
-            "--chip",
-            "esp32",
-            "--port",
-            args.port,
-            "--baud",
-            "115200",
-            "--no-stub",
-            "chip_id",
-        ]
-    )
+    _hard_reset(args.port)
     _interrupt_to_repl(args.port)
 
     remote_directories = tuple(
@@ -212,9 +217,9 @@ def upload(args):
     for path in files:
         command.extend(["+", "fs", "cp", str(path), _remote_path(path)])
 
-    command.extend(["+", "reset"])
     run(command)
-    print("上传完成，设备已重启。")
+    _hard_reset(args.port)
+    print("上传完成，设备已通过硬件复位启动。")
 
 
 def build_parser():

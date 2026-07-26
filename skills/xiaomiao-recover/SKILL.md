@@ -41,3 +41,18 @@ description: 恢复学而思 ESP32 小喵掌机（ESP32-WROVER-B、4MB Flash、S
 - 白屏：先读取串口启动日志。若创建 SPI 报错，确认刷入的是官方标准 SPIRAM 固件。若日志没有异常而面板仍白，恢复 GPIO19 的 `高 50ms → 低 50ms → 高 150ms` 硬复位，之后再软件复位；本机曾出现固件、上传和串口均正常但 LCD 白屏，该顺序已实测恢复菜单显示。
 - `mpremote` 无法进入 raw REPL：用 `esptool ... --no-stub chip_id` 硬复位，连续发送 Ctrl-C 中断 `main.py`，再用 `mpremote connect PORT resume`；项目的 `upload` 子命令已自动执行该流程。
 - Left 无法按下或状态不稳定：检查 GPIO27 是否遗漏 `Pin.PULL_UP`；缺失会使低电平有效的按键输入浮空。
+
+### 白屏且 REPL 无响应：先做无擦除唤醒
+
+如果白屏同时出现 `mpremote ... resume` 无法进入 raw REPL，不要仅凭这一次失败就判定固件损坏或立刻重刷。先对已确认的唯一串口执行下面这一组**非破坏性**操作：
+
+1. 运行 `python3 -m esptool --chip esp32 --port PORT --baud 115200 --no-stub chip_id`，让 esptool 在结束时通过 RTS 执行硬复位。
+2. 以 115200 波特率打开串口，连续约 80 次发送 Ctrl-C（`0x03`，每次间隔约 50ms），中断可能卡在 `main.py` 中的启动程序。
+3. 再尝试 `python3 -m mpremote connect PORT resume exec "import os; print(os.listdir())"`；若仍失败，可运行 `esptool ... flash_id` 进行只读 Flash 检查，它同样会在结束时执行一次硬复位。
+4. 请用户确认菜单或 `HARDWARE TEST` 的色块是否已经恢复显示，再决定是否需要继续排障。
+
+2026-07-26 的一次实机案例中，设备在上传后白屏且多次无法进入 raw REPL；执行上述硬复位、连续 Ctrl-C 与只读 Flash 检查后，屏幕恢复。由于显示恢复发生在这些命令之间、没有逐条操作后的可见状态记录，不能归因于其中某一条命令；后续应把这套序列作为一个整体优先尝试。该序列不会擦除或写入 Flash。
+
+### 上传完成后必须硬件复位
+
+本机的显示面板在 `mpremote ... + reset` 触发的 MicroPython 软重启后曾间歇性白屏，而 esptool 结束时由 USB 桥接器触发的硬件复位可以恢复显示。因此 `scripts/device.py upload` 上传完所有 `.py` 文件后，**不得**以 `mpremote + reset` 作为最终启动方式；应关闭 mpremote 连接后执行一次 `esptool --no-stub chip_id`，利用其结束时的硬件复位启动菜单。这个命令只读取芯片信息，不会擦除或写入 Flash。
