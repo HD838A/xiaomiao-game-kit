@@ -6,7 +6,7 @@ from pathlib import Path
 DEVICE = Path(__file__).resolve().parents[1] / "device"
 sys.path.insert(0, str(DEVICE))
 
-from games.maze_logic import LEVELS, MazeGame
+from games.maze_logic import LEVELS, MazeGame, generate_campaign
 
 
 TEST_LEVEL = (
@@ -35,6 +35,30 @@ class MazeGameTests(unittest.TestCase):
             decoy_lengths.append(len(game.wrong_path))
         self.assertEqual(sorted(main_route_lengths), main_route_lengths)
         self.assertEqual(sorted(decoy_lengths), decoy_lengths)
+
+    def test_each_new_session_generates_a_different_rule_compliant_campaign(self):
+        first = MazeGame()
+        second = MazeGame()
+        self.assertNotEqual(first.levels, second.levels)
+        for campaign in (first.levels, second.levels, generate_campaign(8021)):
+            self.assertEqual(5, len(campaign))
+            route_lengths = []
+            decoy_sizes = []
+            for level in campaign:
+                game = MazeGame((level,))
+                route_lengths.append(len(game.main_path))
+                decoy_sizes.append(len(game.wrong_path))
+                goal_exits = sum(
+                    (game.goal[0] + dx, game.goal[1] + dy) not in game.walls
+                    for dx, dy in game.DIRECTIONS.values()
+                )
+                self.assertEqual(1, goal_exits)
+                self.assertTrue(any(
+                    point not in game.main_path
+                    for point in game.wrong_path
+                ))
+            self.assertEqual(sorted(route_lengths), route_lengths)
+            self.assertEqual(sorted(decoy_sizes), decoy_sizes)
 
     def test_hint_points_to_main_route_only_once_per_campaign(self):
         game = MazeGame((TEST_LEVEL, TEST_LEVEL))

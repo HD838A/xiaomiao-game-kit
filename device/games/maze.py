@@ -92,7 +92,9 @@ def _draw(board, game, hint=None):
 
 
 def run(board):
-    game = MazeGame()
+    # Mix the current board clock with MazeGame's session nonce so reopening
+    # the game always gets a different, rule-compliant campaign.
+    game = MazeGame(seed=board.ticks_ms())
     last_move = board.ticks_ms()
     stopped_directions = set()
     _draw(board, game)
