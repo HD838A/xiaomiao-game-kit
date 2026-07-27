@@ -1,5 +1,16 @@
 # 🐱 小喵游戏工坊
 
+<p align="center">
+  <img src="assets/gallery/IMG_4047.webp" width="31%" alt="小喵掌机游戏菜单" />
+  <img src="assets/gallery/IMG_4048.webp" width="31%" alt="小喵掌机数独游戏" />
+  <img src="assets/gallery/IMG_4049.webp" width="31%" alt="小喵掌机第四页游戏菜单" />
+</p>
+<p align="center">
+  <img src="assets/gallery/IMG_4050.webp" width="31%" alt="小喵掌机答题游戏" />
+  <img src="assets/gallery/IMG_4051.webp" width="31%" alt="小喵掌机骰子对战游戏" />
+  <img src="assets/gallery/IMG_4052.webp" width="31%" alt="小喵掌机弹珠游戏" />
+</p>
+
 这是学而思 ESP32 小喵掌机的小游戏系统：包含硬件检测、18 个小游戏和游戏菜单。
 
 掌机的安装、恢复、白屏排查和游戏上传都已交给 `xiaomiao-recover` skill 自动处理。使用者不需要运行终端命令，也不需要手动下载或烧录固件。
