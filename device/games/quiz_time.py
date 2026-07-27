@@ -41,7 +41,7 @@ def _draw(board, game):
 
 
 def run(board):
-    game = QuizTimeGame()
+    game = QuizTimeGame(board.ticks_ms())
     saved = load_game("quiz_time")
     if saved:
         restore_game(game, saved)

@@ -1,17 +1,60 @@
 class QuizTimeGame:
-    """五题选择题小游戏，答对至少三题即可通关。"""
+    """五题随机选择题小游戏，答对至少三题即可通关。"""
 
     PASS_SCORE = 3
-    QUESTIONS = (
-        (("2 + 3 = ?", "Choose the answer."), ("4", "5", "6"), 1),
-        (("5 x 2 = ?", "Choose the answer."), ("7", "10", "12"), 1),
-        (("Sky is usually...", "Choose the answer."), ("BLUE", "RED", "GREEN"), 0),
-        (("Which is biggest?", "Choose the answer."), ("SUN", "MOON", "STAR"), 0),
-        (("9 - 4 = ?", "Choose the answer."), ("3", "4", "5"), 2),
-    )
+    QUESTION_COUNT = 5
+    _last_signature = None
 
-    def __init__(self):
+    def __init__(self, seed=1):
+        self.seed = seed & 0x7FFFFFFF
+        self.questions = self._new_questions()
         self.reset()
+
+    def _next_random(self):
+        self.seed = (1103515245 * self.seed + 12345) & 0x7FFFFFFF
+        return self.seed
+
+    def _make_choices(self, answer):
+        choices = [answer]
+        while len(choices) < 3:
+            offset = 1 + self._next_random() % 5
+            candidate = answer - offset if self._next_random() % 2 else answer + offset
+            if candidate >= 0 and candidate not in choices:
+                choices.append(candidate)
+        for index in range(len(choices) - 1, 0, -1):
+            swap = self._next_random() % (index + 1)
+            choices[index], choices[swap] = choices[swap], choices[index]
+        return tuple(str(value) for value in choices), choices.index(answer)
+
+    def _make_question(self, kind):
+        if kind == 0:
+            left = 3 + self._next_random() % 7
+            right = 3 + self._next_random() % 7
+            answer = left + right
+            prompt = "%d + %d = ?" % (left, right)
+        elif kind == 1:
+            left = 11 + self._next_random() % 10
+            right = 3 + self._next_random() % 6
+            answer = left - right
+            prompt = "%d - %d = ?" % (left, right)
+        else:
+            left = 2 + self._next_random() % 5
+            right = 3 + self._next_random() % 6
+            answer = left * right
+            prompt = "%d x %d = ?" % (left, right)
+        choices, correct = self._make_choices(answer)
+        return ((prompt, "Choose the answer."), choices, correct)
+
+    def _new_questions(self):
+        while True:
+            questions = tuple(
+                self._make_question((index + self._next_random()) % 3)
+                for index in range(self.QUESTION_COUNT)
+            )
+            signature = tuple(question[0][0] for question in questions)
+            if signature != self.__class__._last_signature:
+                self.__class__._last_signature = signature
+                return questions
 
     @property
     def question_number(self):
@@ -19,7 +62,7 @@ class QuizTimeGame:
 
     @property
     def question_data(self):
-        return self.QUESTIONS[self.question]
+        return self.questions[self.question]
 
     @property
     def lines(self):
@@ -55,7 +98,7 @@ class QuizTimeGame:
     def next_question(self):
         if not self.answered or self.cleared or self.over:
             return None
-        if self.question == len(self.QUESTIONS) - 1:
+        if self.question == len(self.questions) - 1:
             if self.score >= self.PASS_SCORE:
                 self.cleared = True
                 return "clear"
