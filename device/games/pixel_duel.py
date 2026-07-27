@@ -1,4 +1,5 @@
 from games.pixel_duel_logic import PixelDuelGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 def _bar(display, x, y, width, value, maximum, color, board):
@@ -85,11 +86,15 @@ def _draw(board, game, message=""):
 
 def run(board):
     game = PixelDuelGame()
+    saved = load_game("pixel_duel")
+    if saved:
+        restore_game(game, saved)
     message = ""
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game, message), "pixel_duel", game)
             return
         if game.cleared:
             if board.input.was_pressed("a"):

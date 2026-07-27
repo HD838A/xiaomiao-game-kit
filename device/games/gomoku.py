@@ -1,4 +1,5 @@
 from games.gomoku_logic import GomokuGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 7
@@ -126,18 +127,27 @@ def _draw(board, game, cursor):
 
 
 def run(board):
-    mode = _select_mode(board)
-    if mode is None:
-        return
-
-    difficulty = GomokuGame.NORMAL
-    if mode == GomokuGame.MODE_AI:
-        difficulty = _select_difficulty(board)
-        if difficulty is None:
+    saved = load_game("gomoku")
+    if saved:
+        game_state = saved["game"]
+        game = GomokuGame(
+            game_state.get("mode", GomokuGame.MODE_AI),
+            game_state.get("difficulty", GomokuGame.NORMAL),
+        )
+        extra = restore_game(game, saved)
+        cursor = extra.get("cursor", [GomokuGame.SIZE // 2, GomokuGame.SIZE // 2])
+    else:
+        mode = _select_mode(board)
+        if mode is None:
             return
 
-    game = GomokuGame(mode, difficulty)
-    cursor = [GomokuGame.SIZE // 2, GomokuGame.SIZE // 2]
+        difficulty = GomokuGame.NORMAL
+        if mode == GomokuGame.MODE_AI:
+            difficulty = _select_difficulty(board)
+            if difficulty is None:
+                return
+        game = GomokuGame(mode, difficulty)
+        cursor = [GomokuGame.SIZE // 2, GomokuGame.SIZE // 2]
     _draw(board, game, cursor)
     directions = {
         "up": (0, -1),
@@ -149,6 +159,10 @@ def run(board):
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(
+                board, lambda: _draw(board, game, cursor), "gomoku", game,
+                {"cursor": cursor},
+            )
             return
 
         if game.winner or game.draw:

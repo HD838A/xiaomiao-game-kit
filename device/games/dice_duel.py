@@ -1,4 +1,5 @@
 from games.dice_duel_logic import DiceDuelGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 80
@@ -69,11 +70,15 @@ def _draw(board, game):
 
 def run(board):
     game = DiceDuelGame(seed=board.ticks_ms())
+    saved = load_game("dice_duel")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "dice_duel", game)
             return
         if game.phase == "p1" or game.phase == "p2":
             if board.input.was_pressed("left") or board.input.was_pressed("right"):

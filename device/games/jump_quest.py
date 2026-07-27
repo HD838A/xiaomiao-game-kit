@@ -1,4 +1,5 @@
 from games.jump_quest_logic import JumpQuestGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 28
@@ -56,11 +57,15 @@ def _draw(board, game):
 
 def run(board):
     game = JumpQuestGame()
+    saved = load_game("jump_quest")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "jump_quest", game)
             return
         if game.cleared:
             if board.input.was_pressed("a"):

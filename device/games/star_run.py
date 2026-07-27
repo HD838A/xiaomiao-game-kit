@@ -1,4 +1,5 @@
 from games.star_run_logic import StarRunGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 45
@@ -52,11 +53,15 @@ def _draw(board, game):
 
 def run(board):
     game = StarRunGame(seed=board.ticks_ms())
+    saved = load_game("star_run")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "star_run", game)
             return
         if game.cleared:
             if board.input.was_pressed("a"):

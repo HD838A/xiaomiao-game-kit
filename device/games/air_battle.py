@@ -1,4 +1,5 @@
 from games.air_battle_logic import AirBattleGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 35
@@ -58,6 +59,9 @@ def _draw(board, game):
 
 def run(board):
     game = AirBattleGame(board.ticks_ms())
+    saved = load_game("air_battle")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     last_shot = last_frame - SHOT_MS
     last_enemy_shot = last_frame
@@ -66,6 +70,7 @@ def run(board):
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "air_battle", game)
             return
 
         if game.won or game.over:

@@ -1,4 +1,5 @@
 from games.racing_logic import RoadRacingGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 35
@@ -188,7 +189,13 @@ def _new_attempt(board):
 
 def run(board):
     times = _load_times()
-    game, attempt_started = _new_attempt(board)
+    saved = load_game("racing")
+    if saved:
+        game = RoadRacingGame()
+        extra = restore_game(game, saved)
+        attempt_started = board.ticks_ms() - extra.get("elapsed_ms", 0)
+    else:
+        game, attempt_started = _new_attempt(board)
     last_frame = board.ticks_ms()
     a_down_since = None
     a_hold_used = False
@@ -198,6 +205,11 @@ def run(board):
         board.update()
         now = board.ticks_ms()
         if board.input.was_pressed("b"):
+            elapsed_ms = board.ticks_diff(now, attempt_started)
+            confirm_exit(
+                board, lambda: _draw(board, game, elapsed_ms), "racing", game,
+                {"elapsed_ms": elapsed_ms},
+            )
             return
 
         if not board.input.is_down("a"):

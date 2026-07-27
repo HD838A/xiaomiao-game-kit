@@ -1,6 +1,13 @@
 BUTTONS = ("up", "down", "left", "right", "a", "b")
 
 
+from games.save_state import confirm_exit, load_game, restore_game
+
+
+class _HardwareTestState:
+    pass
+
+
 def _draw(board):
     display = board.display
     display.fill(board.BLACK)
@@ -30,10 +37,15 @@ def _draw(board):
 
 
 def run(board):
+    state = _HardwareTestState()
+    saved = load_game("hardware_test")
+    if saved:
+        restore_game(state, saved)
     _draw(board)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board), "hardware_test", state)
             return
         if board.input.was_pressed("a"):
             board.tone(880, 100)

@@ -1,4 +1,5 @@
 from games.breakout_logic import BreakoutGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 COLORS = (0xF800, 0xFD20, 0xFFE0, 0x07E0)
@@ -47,6 +48,9 @@ def _draw(board, game):
 
 def run(board):
     game = BreakoutGame()
+    saved = load_game("breakout")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     _draw(board, game)
 
@@ -54,6 +58,7 @@ def run(board):
         board.update()
 
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "breakout", game)
             return
         if board.input.was_pressed("a"):
             if not game.alive:

@@ -1,4 +1,5 @@
 from games.tetris_logic import TetrisGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 7
@@ -53,11 +54,15 @@ def _handle_event(board, event):
 
 def run(board):
     game = TetrisGame(board.ticks_ms())
+    saved = load_game("tetris")
+    if saved:
+        restore_game(game, saved)
     last_fall = board.ticks_ms()
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "tetris", game)
             return
 
         if game.won or game.over:

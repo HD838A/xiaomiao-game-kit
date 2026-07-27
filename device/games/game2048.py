@@ -1,4 +1,5 @@
 from games.game2048_logic import Game2048
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 25
@@ -46,10 +47,14 @@ def _draw(board, game):
 
 def run(board):
     game = Game2048(board.ticks_ms())
+    saved = load_game("game2048")
+    if saved:
+        restore_game(game, saved)
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "game2048", game)
             return
         if game.won or game.over:
             if board.input.was_pressed("a"):

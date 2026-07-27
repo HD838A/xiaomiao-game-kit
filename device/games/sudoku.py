@@ -1,4 +1,5 @@
 from games.sudoku_logic import SudokuGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 12
@@ -47,10 +48,14 @@ def _draw(board, game):
 
 def run(board):
     game = SudokuGame()
+    saved = load_game("sudoku")
+    if saved:
+        restore_game(game, saved)
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "sudoku", game)
             return
         if game.completed:
             if board.input.was_pressed("a"):

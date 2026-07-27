@@ -1,4 +1,5 @@
 from games.catch_it_logic import CatchItGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 FRAME_MS = 45
@@ -60,11 +61,15 @@ def _draw(board, game):
 
 def run(board):
     game = CatchItGame(seed=board.ticks_ms())
+    saved = load_game("catch_it")
+    if saved:
+        restore_game(game, saved)
     last_frame = board.ticks_ms()
     _draw(board, game)
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "catch_it", game)
             return
         if game.cleared:
             if board.input.was_pressed("a"):

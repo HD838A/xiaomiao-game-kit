@@ -1,4 +1,5 @@
 from games.maze_logic import MazeGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 7
@@ -95,6 +96,9 @@ def run(board):
     # Mix the current board clock with MazeGame's session nonce so reopening
     # the game always gets a different, rule-compliant campaign.
     game = MazeGame(seed=board.ticks_ms())
+    saved = load_game("maze")
+    if saved:
+        restore_game(game, saved)
     last_move = board.ticks_ms()
     stopped_directions = set()
     _draw(board, game)
@@ -102,6 +106,7 @@ def run(board):
     while True:
         board.update()
         if board.input.was_pressed("b"):
+            confirm_exit(board, lambda: _draw(board, game), "maze", game)
             return
 
         if game.cleared:

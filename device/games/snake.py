@@ -1,4 +1,5 @@
 from games.snake_logic import SnakeGame
+from games.save_state import confirm_exit, load_game, restore_game
 
 
 CELL = 7
@@ -167,6 +168,9 @@ def _draw_ready(board, game):
 
 def run(board):
     game = SnakeGame(board.ticks_ms())
+    saved = load_game("snake")
+    if saved:
+        restore_game(game, saved)
     scores = _load_scores()
     recorded = False
     a_down_since = None
@@ -178,10 +182,7 @@ def run(board):
         board.update()
         now = board.ticks_ms()
         if board.input.was_pressed("b"):
-            if not recorded:
-                current_rank = _record_score_with_rank(scores, game.score)
-                if current_rank is not None:
-                    _show_leaderboard(board, scores, current_rank)
+            confirm_exit(board, lambda: _draw(board, game), "snake", game)
             return
 
         if not game.alive:
