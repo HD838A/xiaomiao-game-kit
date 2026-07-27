@@ -23,19 +23,32 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual("2 BREAKOUT", self.launcher._label(2))
         self.assertEqual("4 GOMOKU", self.launcher._label(4))
         self.assertEqual("5 MAZE", self.launcher._label(5))
+        self.assertEqual("6 RACING", self.launcher._label(6))
+        self.assertEqual("7 TETRIS", self.launcher._label(7))
+        self.assertEqual("8 AIR BATTLE", self.launcher._label(8))
+        self.assertEqual("9 2048", self.launcher._label(9))
+        self.assertEqual("10 PINBALL", self.launcher._label(10))
+        self.assertEqual("11 STAR RUN", self.launcher._label(11))
+        self.assertEqual("12 JUMP QUEST", self.launcher._label(12))
+        self.assertEqual("13 PIXEL DUEL", self.launcher._label(13))
+        self.assertEqual("14 TEXT QUEST", self.launcher._label(14))
+        self.assertEqual("15 SUDOKU", self.launcher._label(15))
+        self.assertEqual("16 CATCH IT", self.launcher._label(16))
+        self.assertEqual("17 QUIZ TIME", self.launcher._label(17))
+        self.assertEqual("18 DICE DUEL", self.launcher._label(18))
 
     def test_page_navigation_can_reach_empty_pages_and_return(self):
         self.launcher.selected = 4
         self.launcher._change_page(1)
         self.assertEqual(1, self.launcher.page)
-        self.assertEqual(5, self.launcher.selected)
-        self.assertEqual((5, 6), self.launcher._page_bounds())
+        self.assertEqual(9, self.launcher.selected)
+        self.assertEqual((5, 10), self.launcher._page_bounds())
         self.launcher._change_page(-1)
         self.assertEqual(0, self.launcher.page)
-        self.assertEqual(0, self.launcher.selected)
+        self.assertEqual(4, self.launcher.selected)
 
-    def test_pages_after_second_are_normalized_empty_pages(self):
-        for page in range(2, self.launcher.PAGE_COUNT):
+    def test_pages_after_third_are_normalized_empty_pages(self):
+        for page in range(4, self.launcher.PAGE_COUNT):
             self.assertEqual(
                 (page * self.launcher.PAGE_SIZE, page * self.launcher.PAGE_SIZE),
                 self.launcher._page_bounds(page),
