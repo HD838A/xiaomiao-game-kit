@@ -1,5 +1,11 @@
 # 🐱 小喵游戏工坊
 
+## 用说话完成 Vibe Coding
+
+这是一个由小学生使用 **Vibe Coding** 开发的游戏项目。开发时的主要输入方式是 [无线麦（Remote Mic）](https://github.com/HD838A/remote-mic-app)：它可以把小米蓝牙遥控器 2 Pro / RC003 变成 Mac 的语音输入设备，按住语音键说出想法，松开即可结束输入。
+
+**特别推荐给打字不快的小朋友、初学者，以及更习惯用说话表达想法的人。** 不必先练出很快的打字速度，也能把游戏规则、修改意见和新创意清楚地告诉 AI，让 Vibe Coding 更轻松、更自然。
+
 <p align="center">
   <img src="assets/gallery/IMG_4047.jpg" width="46%" alt="小喵掌机游戏菜单" />
   <img src="assets/gallery/IMG_4048.jpg" width="46%" alt="小喵掌机第四页游戏菜单" />
