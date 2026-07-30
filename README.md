@@ -7,8 +7,8 @@
 **特别推荐给打字不快的小朋友、初学者，以及更习惯用说话表达想法的人。** 不必先练出很快的打字速度，也能把游戏规则、修改意见和新创意清楚地告诉 AI，让 Vibe Coding 更轻松、更自然。
 
 <p align="center">
-  <img src="assets/gallery/IMG_4047.jpg" width="46%" alt="小喵掌机游戏菜单" />
-  <img src="assets/gallery/IMG_4048.jpg" width="46%" alt="小喵掌机第四页游戏菜单" />
+  <img src="assets/gallery/IMG_4047.jpg" width="31%" alt="小喵掌机游戏菜单" />
+  <img src="assets/gallery/IMG_4048.jpg" width="31%" alt="小喵掌机第四页游戏菜单" />
 </p>
 
 这是学而思 ESP32 小喵掌机的小游戏系统：包含硬件检测、18 个小游戏和游戏菜单。
@@ -41,12 +41,12 @@ XIAOMIAO GAMES
 ## 游戏介绍
 
 <p align="center">
-  <img src="assets/gallery/IMG_4049.jpg" width="46%" alt="小喵掌机数独游戏" />
-  <img src="assets/gallery/IMG_4050.jpg" width="46%" alt="小喵掌机答题游戏" />
+  <img src="assets/gallery/IMG_4049.jpg" width="31%" alt="小喵掌机数独游戏" />
+  <img src="assets/gallery/IMG_4050.jpg" width="31%" alt="小喵掌机答题游戏" />
 </p>
 <p align="center">
-  <img src="assets/gallery/IMG_4051.jpg" width="46%" alt="小喵掌机骰子对战游戏" />
-  <img src="assets/gallery/IMG_4052.jpg" width="46%" alt="小喵掌机弹珠游戏" />
+  <img src="assets/gallery/IMG_4051.jpg" width="31%" alt="小喵掌机骰子对战游戏" />
+  <img src="assets/gallery/IMG_4052.jpg" width="31%" alt="小喵掌机弹珠游戏" />
 </p>
 
 | 项目 | 玩法与目标 |
