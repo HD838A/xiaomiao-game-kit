@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">MEMORY</text>
+<text x="137" y="11" fill="#00e676" font-family="monospace" font-size="8">★</text>
+
+<g stroke="#ffffff" stroke-width="1"><rect x="4" y="22" width="35" height="27" fill="#f80000"/><rect x="43" y="22" width="35" height="27" fill="#39e7"/><rect x="82" y="22" width="35" height="27" fill="#ffe000"/><rect x="121" y="22" width="35" height="27" fill="#39e7"/><rect x="4" y="53" width="35" height="27" fill="#39e7"/><rect x="43" y="53" width="35" height="27" fill="#00e676"/><rect x="82" y="53" width="35" height="27" fill="#39e7"/><rect x="121" y="53" width="35" height="27" fill="#f81f"/><rect x="4" y="84" width="35" height="27" fill="#39e7"/><rect x="43" y="84" width="35" height="27" fill="#fd8010"/><rect x="82" y="84" width="35" height="27" fill="#39e7"/><rect x="121" y="84" width="35" height="27" fill="#39e7"/></g><text x="76" y="69" fill="#000000" font-family="monospace" font-size="12">3</text><rect x="81" y="83" width="37" height="29" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">ARROWS:MOVE A:FLIP</text>
+</svg>

@@ -11,7 +11,7 @@
   <img src="assets/gallery/IMG_4048.jpg" width="31%" alt="小喵掌机第四页游戏菜单" />
 </p>
 
-这是学而思 ESP32 小喵掌机的小游戏系统：包含硬件检测、18 个小游戏和游戏菜单。
+这是学而思 ESP32 小喵掌机的小游戏系统：包含硬件检测、21 个小游戏和游戏菜单。
 
 掌机的安装、恢复、白屏排查和游戏上传都已交给 `xiaomiao-recover` skill 自动处理。使用者不需要运行终端命令，也不需要手动下载或烧录固件。
 
@@ -49,6 +49,40 @@ XIAOMIAO GAMES
   <img src="assets/gallery/IMG_4052.jpg" width="31%" alt="小喵掌机弹珠游戏" />
 </p>
 
+以下是按掌机 160×128 画布生成的游戏画面预览；它们用于展示每款游戏的布局和操作提示，不替代实机照片。
+
+<p align="center">
+  <img src="assets/gallery/game-snake.svg" width="18%" alt="贪吃蛇游戏画面预览" />
+  <img src="assets/gallery/game-breakout.svg" width="18%" alt="打砖块游戏画面预览" />
+  <img src="assets/gallery/game-sokoban.svg" width="18%" alt="推箱子游戏画面预览" />
+  <img src="assets/gallery/game-gomoku.svg" width="18%" alt="五子棋游戏画面预览" />
+  <img src="assets/gallery/game-maze.svg" width="18%" alt="迷宫游戏画面预览" />
+</p>
+<p align="center">
+  <img src="assets/gallery/game-racing.svg" width="18%" alt="赛车游戏画面预览" />
+  <img src="assets/gallery/game-tetris.svg" width="18%" alt="俄罗斯方块游戏画面预览" />
+  <img src="assets/gallery/game-air-battle.svg" width="18%" alt="飞机大战游戏画面预览" />
+  <img src="assets/gallery/game-2048.svg" width="18%" alt="2048 游戏画面预览" />
+  <img src="assets/gallery/game-pinball.svg" width="18%" alt="弹珠游戏画面预览" />
+</p>
+<p align="center">
+  <img src="assets/gallery/game-star-run.svg" width="18%" alt="跑星星游戏画面预览" />
+  <img src="assets/gallery/game-jump-quest.svg" width="18%" alt="跳跃游戏画面预览" />
+  <img src="assets/gallery/game-pixel-duel.svg" width="18%" alt="像素对战游戏画面预览" />
+  <img src="assets/gallery/game-text-quest.svg" width="18%" alt="文字冒险游戏画面预览" />
+  <img src="assets/gallery/game-sudoku.svg" width="18%" alt="数独游戏画面预览" />
+</p>
+<p align="center">
+  <img src="assets/gallery/game-catch-it.svg" width="18%" alt="接水果游戏画面预览" />
+  <img src="assets/gallery/game-quiz-time.svg" width="18%" alt="答题游戏画面预览" />
+  <img src="assets/gallery/game-dice-duel.svg" width="18%" alt="骰子对战游戏画面预览" />
+  <img src="assets/gallery/game-memory.svg" width="18%" alt="记忆翻牌游戏画面预览" />
+  <img src="assets/gallery/game-mines.svg" width="18%" alt="扫雷游戏画面预览" />
+</p>
+<p align="center">
+  <img src="assets/gallery/game-pong.svg" width="18%" alt="Pong 游戏画面预览" />
+</p>
+
 | 项目 | 玩法与目标 |
 | --- | --- |
 | HARDWARE TEST | 逐项检查彩色屏幕、六个按键和蜂鸣器。 |
@@ -70,6 +104,9 @@ XIAOMIAO GAMES
 | CATCH IT | 移动篮子接住苹果、躲开其他水果，完成五个目标。 |
 | QUIZ TIME | 回答五道题，答对至少三题即可通过。 |
 | DICE DUEL | 双人猜骰子点数；猜对对方失去一枚金币。 |
+| MEMORY | 翻开卡片找出六组相同的图案。 |
+| MINES | 标记地雷并打开所有安全格子。 |
+| PONG | 控制挡板击回小球，先得五分获胜。 |
 
 ## 开发新游戏
 

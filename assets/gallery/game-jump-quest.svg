@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">JUMP QUEST</text>
+<text x="137" y="11" fill="#00e676" font-family="monospace" font-size="8">★</text>
+
+<rect x="0" y="18" width="160" height="96" fill="#16114c"/><path d="M0 101h45M61 85h36M111 68h49" stroke="#00e676" stroke-width="6"/>
+<path d="M29 87l-4 13h8zM29 94l-9 5h7l2 6 3-6h7z" fill="#ffe000"/><path d="M129 51h7l3 7-7 7h-7l-3-7z" fill="#f80000"/><path d="M145 45v18M139 51h12" stroke="#ffe000" stroke-width="2"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:MOVE A:JUMP</text>
+</svg>

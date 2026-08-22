@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">DICE DUEL</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="25" y="32" width="42" height="42" fill="#ffffff" stroke="#ffe000"/><rect x="93" y="32" width="42" height="42" fill="#ffffff" stroke="#ffe000"/><circle cx="36" cy="43" r="3" fill="#f80000"/><circle cx="56" cy="63" r="3" fill="#f80000"/><circle cx="104" cy="43" r="3" fill="#f80000"/><circle cx="124" cy="63" r="3" fill="#f80000"/><circle cx="114" cy="53" r="3" fill="#f80000"/><text x="4" y="25" fill="#ffffff" font-family="monospace" font-size="8">P1:$5</text><text x="112" y="25" fill="#ffffff" font-family="monospace" font-size="8">P2:$5</text><text x="52" y="93" fill="#ffe000" font-family="monospace" font-size="8">BIG?</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:SEL A:OK B:EXIT</text>
+</svg>

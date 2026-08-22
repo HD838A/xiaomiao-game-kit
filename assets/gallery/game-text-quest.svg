@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">TEXT QUEST</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="5" y="24" width="150" height="43" fill="#2104" stroke="#001f8f"/><text x="10" y="37" fill="#ffffff" font-family="monospace" font-size="7">A quiet path opens ahead...</text><text x="10" y="50" fill="#ffffff" font-family="monospace" font-size="7">The star is somewhere beyond.</text>
+<rect x="6" y="78" width="148" height="10" fill="#2945"/><text x="12" y="86" fill="#ffe000" font-family="monospace" font-size="7">&gt; FOLLOW THE LIGHT</text><text x="12" y="100" fill="#ffffff" font-family="monospace" font-size="7">  REST AT THE SHRINE</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">U/D:SEL A:GO B:EXIT</text>
+</svg>

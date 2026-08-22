@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">AIR BATTLE</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<circle cx="18" cy="31" r="1" fill="#ffffff"/><circle cx="45" cy="47" r="1" fill="#ffffff"/><circle cx="126" cy="28" r="1" fill="#ffffff"/><circle cx="146" cy="72" r="1" fill="#ffffff"/>
+<path d="M80 91l-4 13h8zM80 98l-12 5h8l4 6 4-6h8z" fill="#00ffff"/><path d="M38 43h12l4 5-4 5H38l-4-5z" fill="#f80000"/><path d="M120 59h12l4 5-4 5h-12l-4-5z" fill="#fd8010"/>
+<rect x="80" y="61" width="2" height="18" fill="#ffe000"/><rect x="80" y="52" width="2" height="5" fill="#ff00ff"/>
+<text x="4" y="25" fill="#ffe000" font-family="monospace" font-size="8">S:12 L:7</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R MOVE  UP:FIRE</text>
+</svg>
