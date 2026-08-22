@@ -33,7 +33,9 @@ def _draw(board, game):
         else:
             display.fill_rect(x, y, CELL_W - 1, CELL_H - 1, 0x4208)
         if index == game.cursor:
-            display.rect(x, y, CELL_W - 1, CELL_H - 1, board.WHITE)
+            # 双层高对比选中框：浅色已揭开格子上也不会和背景融在一起。
+            display.rect(x - 1, y - 1, CELL_W + 1, CELL_H + 1, board.BLACK)
+            display.rect(x, y, CELL_W - 1, CELL_H - 1, board.YELLOW)
 
     if not game.alive or game.won:
         display.fill_rect(28, 49, 104, 31, board.BLUE)
