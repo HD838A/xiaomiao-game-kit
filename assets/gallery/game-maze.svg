@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">MAZE</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<path d="M36 23h84v14H51v14h54v14H66v14h54v14H36V65h15V51H36z" fill="#001f8f"/>
+<rect x="41" y="28" width="6" height="6" fill="#ffe000"/><rect x="111" y="94" width="6" height="6" fill="#00e676"/>
+<text x="7" y="25" fill="#f80000" font-family="monospace" font-size="8">L:3</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">ARROWS:MOVE A:HINT</text>
+</svg>

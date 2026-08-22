@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">2048</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="27" y="22" width="106" height="92" rx="3" fill="#402000"/>
+<g font-family="monospace" font-size="10" text-anchor="middle"><rect x="32" y="27" width="22" height="19" fill="#528a"/><text x="43" y="40" fill="#ffffff">2</text><rect x="59" y="27" width="22" height="19" fill="#fd20"/><text x="70" y="40" fill="#000000">8</text><rect x="86" y="27" width="40" height="19" fill="#ffe000"/><text x="106" y="40" fill="#000000">16</text><rect x="32" y="51" width="40" height="19" fill="#f80000"/><text x="52" y="64" fill="#ffffff">32</text><rect x="77" y="51" width="49" height="19" fill="#001f"/><text x="101" y="64" fill="#ffffff">128</text><rect x="32" y="75" width="67" height="19" fill="#07e0"/><text x="65" y="88" fill="#000000">256</text></g>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">ARROWS:MOVE B:EXIT</text>
+</svg>

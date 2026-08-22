@@ -36,6 +36,8 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual("16 CATCH IT", self.launcher._label(16))
         self.assertEqual("17 QUIZ TIME", self.launcher._label(17))
         self.assertEqual("18 DICE DUEL", self.launcher._label(18))
+        self.assertEqual("19 MEMORY", self.launcher._label(19))
+        self.assertEqual("20 MINES", self.launcher._label(20))
 
     def test_page_navigation_can_reach_empty_pages_and_return(self):
         self.launcher.selected = 4
@@ -47,12 +49,18 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(0, self.launcher.page)
         self.assertEqual(4, self.launcher.selected)
 
-    def test_pages_after_third_are_normalized_empty_pages(self):
-        for page in range(4, self.launcher.PAGE_COUNT):
+    def test_pages_after_fifth_are_normalized_empty_pages(self):
+        self.assertEqual((15, 20), self.launcher._page_bounds(3))
+        self.assertEqual((20, 23), self.launcher._page_bounds(4))
+        for page in range(5, self.launcher.PAGE_COUNT):
             self.assertEqual(
                 (page * self.launcher.PAGE_SIZE, page * self.launcher.PAGE_SIZE),
                 self.launcher._page_bounds(page),
             )
+
+    def test_pong_is_the_new_last_menu_entry(self):
+        self.assertEqual("21 PONG", self.launcher._label(21))
+        self.assertEqual("22 BLOCK WORLD", self.launcher._label(22))
 
     def test_up_down_wrap_inside_current_page(self):
         self.launcher.selected = 0

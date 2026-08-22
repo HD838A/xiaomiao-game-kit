@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">GOMOKU</text>
+<text x="137" y="11" fill="#ffffff" font-family="monospace" font-size="8">★</text>
+
+<rect x="25" y="20" width="105" height="92" fill="#00a060"/>
+<path d="M32 27h91M32 34h91M32 41h91M32 48h91M32 55h91M32 62h91M32 69h91M32 76h91M32 83h91M32 90h91M32 97h91M32 104h91M32 27v77M39 27v77M46 27v77M53 27v77M60 27v77M67 27v77M74 27v77M81 27v77M88 27v77M95 27v77M102 27v77M109 27v77M116 27v77M123 27v77" stroke="#001a10" stroke-width="1"/>
+<circle cx="67" cy="62" r="4" fill="#000000"/><circle cx="81" cy="55" r="4" fill="#ffffff"/><circle cx="95" cy="69" r="4" fill="#000000"/><rect x="76" y="72" width="11" height="11" fill="none" stroke="#f80000"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">ARROWS:MOVE A:PLACE</text>
+</svg>

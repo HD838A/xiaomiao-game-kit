@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">SNAKE</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="15" y="25" width="130" height="82" fill="#071a18" stroke="#00e676"/>
+<path d="M42 80h14v-14h14V52h14v14h14" fill="none" stroke="#00e676" stroke-width="6"/>
+<circle cx="98" cy="66" r="3" fill="#ffffff"/><rect x="113" y="39" width="7" height="7" fill="#f80000"/>
+<text x="8" y="25" fill="#ffe000" font-family="monospace" font-size="8">S:12</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">ARROWS:MOVE B:EXIT</text>
+</svg>

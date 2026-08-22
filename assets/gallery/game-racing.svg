@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">RACING</text>
+<text x="137" y="11" fill="#f80000" font-family="monospace" font-size="8">★</text>
+
+<path d="M35 17h90l18 105H17z" fill="#2b2b33" stroke="#ffffff"/>
+<path d="M80 18v16M80 47v16M80 76v16M80 105v16" stroke="#ffe000" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="69" y="85" width="22" height="14" rx="3" fill="#00ffff"/><rect x="45" y="51" width="22" height="14" rx="3" fill="#f80000"/><rect x="98" y="31" width="22" height="14" rx="3" fill="#fd8010"/>
+<text x="5" y="25" fill="#ffe000" font-family="monospace" font-size="8">T:18s</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:STEER B:EXIT</text>
+</svg>

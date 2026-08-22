@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">STAR RUN</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="0" y="18" width="160" height="96" fill="#061b35"/><path d="M0 91h160M0 108h160" stroke="#00a060" stroke-width="3"/>
+<path d="M25 49l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1zM119 35l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffe000"/>
+<path d="M77 80l-5 20h10zM77 88l-12 5h8l4 7 4-7h8z" fill="#00ffff"/><circle cx="49" cy="96" r="4" fill="#f80000"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:MOVE A:JUMP</text>
+</svg>

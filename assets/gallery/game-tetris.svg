@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">TETRIS</text>
+<text x="137" y="11" fill="#00ffff" font-family="monospace" font-size="8">★</text>
+
+<rect x="44" y="18" width="70" height="99" fill="#11111d" stroke="#ffffff"/>
+<path d="M58 31h7v7h7v7h-7v7h-7v-7h-7v-7h7z" fill="#00ffff"/><path d="M79 55h7v7h7v7h-7v7h-7v-7h-7v-7h7z" fill="#ffe000"/><path d="M93 90h7v7h7v7H93v-7h-7v-7h7z" fill="#f80000"/>
+<path d="M51 109h7v7h-7zM58 109h7v7h-7zM65 109h7v7h-7zM72 109h7v7h-7zM79 109h7v7h-7zM86 109h7v7h-7zM93 109h7v7h-7z" fill="#00e676"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">A:ROT D:DROP</text>
+</svg>
