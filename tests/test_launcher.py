@@ -51,12 +51,15 @@ class LauncherTests(unittest.TestCase):
 
     def test_pages_after_fifth_are_normalized_empty_pages(self):
         self.assertEqual((15, 20), self.launcher._page_bounds(3))
-        self.assertEqual((20, 21), self.launcher._page_bounds(4))
+        self.assertEqual((20, 22), self.launcher._page_bounds(4))
         for page in range(5, self.launcher.PAGE_COUNT):
             self.assertEqual(
                 (page * self.launcher.PAGE_SIZE, page * self.launcher.PAGE_SIZE),
                 self.launcher._page_bounds(page),
             )
+
+    def test_pong_is_the_new_last_menu_entry(self):
+        self.assertEqual("21 PONG", self.launcher._label(21))
 
     def test_up_down_wrap_inside_current_page(self):
         self.launcher.selected = 0
