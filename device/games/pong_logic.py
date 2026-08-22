@@ -1,6 +1,7 @@
 class PongGame:
     """适合小喵掌机的单人乒乓球逻辑。"""
 
+    # 游戏区域避开顶部标题栏和底部操作提示，所有坐标均使用屏幕像素。
     WIDTH = 160
     FIELD_TOP = 20
     FIELD_BOTTOM = 112
@@ -18,6 +19,8 @@ class PongGame:
         self.reset()
 
     def reset(self):
+        # started 表示已经开球，over 表示一方先拿到 WIN_SCORE 分。
+        # 每次得分后只重置球的位置，不清零比分；整局结束后再由 A 键重开。
         self.player_y = (self.FIELD_TOP + self.FIELD_BOTTOM - self.PADDLE_HEIGHT) // 2
         self.ai_y = self.player_y
         self.player_score = 0
@@ -38,12 +41,15 @@ class PongGame:
         return "start"
 
     def move_player(self, delta):
+        # 挡板只能在球场上下边界内移动，避免绘制时越出屏幕。
         self.player_y = max(
             self.PADDLE_LIMIT_TOP,
             min(self.PADDLE_LIMIT_BOTTOM, self.player_y + delta),
         )
 
     def _serve(self, direction):
+        # direction 为 1 时球向右飞，为 -1 时球向左飞。
+        # 发球方向始终朝向对手，让得分方发球后继续承受回球压力。
         self.ball_x = self.BALL_START_X
         self.ball_y = self.BALL_START_Y
         self.ball_dx = 2 if direction >= 0 else -2
@@ -69,6 +75,7 @@ class PongGame:
         return event
 
     def _move_ai(self):
+        # AI 只追踪球的中心，并限制每帧移动距离，保留可玩的反应空间。
         target = self.ball_y + self.BALL_SIZE // 2 - self.PADDLE_HEIGHT // 2
         if self.ai_y < target:
             self.ai_y = min(self.ai_y + self.AI_SPEED, target)
@@ -77,6 +84,7 @@ class PongGame:
         self.ai_y = max(self.PADDLE_LIMIT_TOP, min(self.PADDLE_LIMIT_BOTTOM, self.ai_y))
 
     def _bounce_from_paddle(self, paddle_y, direction):
+        # 球击中挡板的不同高度会改变垂直速度，打在边缘会产生更大的斜角。
         center = paddle_y + self.PADDLE_HEIGHT // 2
         offset = self.ball_y + self.BALL_SIZE // 2 - center
         self.ball_dx = direction * 2
@@ -96,6 +104,7 @@ class PongGame:
         self.ball_x += self.ball_dx
         self.ball_y += self.ball_dy
 
+        # 先处理上下墙反弹，再判断是否越过左右底线；这样漏接球不会被挡板误判为反弹。
         if self.ball_y <= self.FIELD_TOP:
             self.ball_y = self.FIELD_TOP
             self.ball_dy = abs(self.ball_dy)
@@ -110,6 +119,7 @@ class PongGame:
 
         left_x = 8
         right_x = self.WIDTH - 12
+        # 左挡板属于玩家，右挡板属于 AI。只有球正朝向挡板时才检测碰撞。
         if self.ball_dx < 0 and self.ball_x <= left_x + 4:
             if self.player_y - self.BALL_SIZE < self.ball_y + self.BALL_SIZE and self.player_y + self.PADDLE_HEIGHT > self.ball_y:
                 self.ball_x = left_x + 4

@@ -5,6 +5,7 @@ FRAME_MS = 33
 
 
 def _draw_center_line(display, board):
+    # 用短虚线表示中线，减少小屏幕上的视觉拥挤。
     for y in range(PongGame.FIELD_TOP, PongGame.FIELD_BOTTOM, 8):
         display.fill_rect(board.WIDTH // 2 - 1, y, 2, 4, board.BLUE)
 
@@ -14,6 +15,7 @@ def _draw(board, game):
     display.fill(board.BLACK)
     display.fill_rect(0, 0, board.WIDTH, 18, board.BLUE)
     display.text("PONG", 4, 5, board.WHITE)
+    # 两个比分分别使用挡板颜色，方便在黑白或低亮度环境中辨认。
     display.text("%d" % game.player_score, 67, 4, board.YELLOW)
     display.text("%d" % game.ai_score, 88, 4, board.RED)
     display.fill_rect(0, PongGame.FIELD_TOP - 2, board.WIDTH, 2, board.CYAN)
@@ -46,11 +48,13 @@ def run(board):
         if board.input.was_pressed("b"):
             return
         if board.input.was_pressed("a"):
+            # A 负责开球；终局时先 reset，再立即开始新的一局。
             if game.over:
                 game.reset()
             game.start()
             _draw(board, game)
         if game.started:
+            # 掌机的上下键控制左挡板，右挡板由逻辑层自动跟随球。
             if board.input.is_down("up"):
                 game.move_player(-PongGame.PADDLE_SPEED)
             if board.input.is_down("down"):
