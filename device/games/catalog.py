@@ -19,4 +19,5 @@ GAMES = [
     ("QUIZ TIME", "games.quiz_time"),
     ("DICE DUEL", "games.dice_duel"),
     ("MEMORY", "games.memory_match"),
+    ("MINES", "games.minesweeper"),
 ]
