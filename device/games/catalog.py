@@ -21,4 +21,5 @@ GAMES = [
     ("MEMORY", "games.memory_match"),
     ("MINES", "games.minesweeper"),
     ("PONG", "games.pong"),
+    ("BLOCK WORLD", "games.block_world"),
 ]
