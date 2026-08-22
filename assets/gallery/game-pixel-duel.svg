@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">PIXEL DUEL</text>
+<text x="137" y="11" fill="#f80000" font-family="monospace" font-size="8">★</text>
+
+<rect x="5" y="22" width="52" height="5" fill="#00e676"/><rect x="103" y="22" width="52" height="5" fill="#f80000"/>
+<path d="M26 55h17v22H26zM30 48h9v8h-9zM21 59h5v13h-5zM43 59h5v13h-5z" fill="#00ffff"/><path d="M114 55h27v17h-27zM119 48h17v8h-17z" fill="#f80000"/><circle cx="122" cy="61" r="2" fill="#000000"/><circle cx="133" cy="61" r="2" fill="#000000"/>
+<rect x="5" y="91" width="46" height="16" fill="#001f8f"/><rect x="57" y="91" width="46" height="16" fill="#001f8f"/><rect x="109" y="91" width="46" height="16" fill="#001f8f"/><text x="15" y="102" fill="#ffffff" font-family="monospace" font-size="7">ATTACK</text><text x="68" y="102" fill="#ffffff" font-family="monospace" font-size="7">MAGIC</text><text x="120" y="102" fill="#ffffff" font-family="monospace" font-size="7">HEAL</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:SEL A:GO B:EXIT</text>
+</svg>

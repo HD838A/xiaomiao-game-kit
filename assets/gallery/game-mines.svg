@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">MINES</text>
+<text x="137" y="11" fill="#00e676" font-family="monospace" font-size="8">★</text>
+
+<g stroke="#05050a" stroke-width="1"><rect x="4" y="20" width="144" height="90" fill="#4208"/><path d="M22 20v90M40 20v90M58 20v90M76 20v90M94 20v90M112 20v90M130 20v90M4 35h144M4 50h144M4 65h144M4 80h144M4 95h144" stroke="#05050a"/></g><rect x="22" y="20" width="18" height="15" fill="#bdf7"/><text x="28" y="31" fill="#001f" font-family="monospace" font-size="9">1</text><rect x="76" y="50" width="18" height="15" fill="#f80000"/><text x="82" y="61" fill="#ffffff" font-family="monospace" font-size="9">F</text><text x="110" y="31" fill="#f80000" font-family="monospace" font-size="10">*</text><rect x="58" y="65" width="18" height="15" fill="#bdf7"/><text x="64" y="76" fill="#001f" font-family="monospace" font-size="9">2</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">A:OPEN  HOLD FLAG</text>
+</svg>

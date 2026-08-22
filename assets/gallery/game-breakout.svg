@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">BREAKOUT</text>
+<text x="137" y="11" fill="#00ffff" font-family="monospace" font-size="8">★</text>
+
+<rect x="0" y="18" width="20" height="7" fill="#f80000"/><rect x="21" y="18" width="20" height="7" fill="#fd8010"/><rect x="42" y="18" width="20" height="7" fill="#ffe000"/><rect x="63" y="18" width="20" height="7" fill="#00e676"/><rect x="84" y="18" width="20" height="7" fill="#f80000"/><rect x="105" y="18" width="20" height="7" fill="#fd8010"/><rect x="126" y="18" width="20" height="7" fill="#ffe000"/>
+<rect x="0" y="28" width="20" height="7" fill="#fd8010"/><rect x="21" y="28" width="20" height="7" fill="#ffe000"/><rect x="42" y="28" width="20" height="7" fill="#00e676"/><rect x="84" y="28" width="20" height="7" fill="#fd8010"/><rect x="105" y="28" width="20" height="7" fill="#ffe000"/>
+<circle cx="90" cy="60" r="3" fill="#ffe000"/><path d="M90 60L106 75" stroke="#ffffff"/><rect x="64" y="116" width="32" height="4" fill="#ffffff"/>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:MOVE A:START</text>
+</svg>

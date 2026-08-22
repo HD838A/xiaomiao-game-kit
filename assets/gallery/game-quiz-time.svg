@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">QUIZ TIME</text>
+<text x="137" y="11" fill="#ffe000" font-family="monospace" font-size="8">★</text>
+
+<rect x="7" y="24" width="146" height="34" fill="#2104"/><text x="14" y="37" fill="#ffffff" font-family="monospace" font-size="7">Which way does the sun rise?</text><text x="14" y="50" fill="#00ffff" font-family="monospace" font-size="7">Choose the correct answer.</text>
+<rect x="7" y="66" width="146" height="10" fill="#2945"/><text x="12" y="74" fill="#ffe000" font-family="monospace" font-size="7">&gt; EAST</text><text x="12" y="88" fill="#ffffff" font-family="monospace" font-size="7">  WEST</text><text x="12" y="102" fill="#ffffff" font-family="monospace" font-size="7">  NORTH</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">U/D:SEL A:OK B:EXIT</text>
+</svg>

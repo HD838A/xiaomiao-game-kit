@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128">
+<rect width="160" height="128" fill="#05050a"/>
+<rect width="160" height="16" fill="#001f8f"/>
+<text x="4" y="11" fill="#ffffff" font-family="monospace" font-size="8" font-weight="bold">CATCH IT</text>
+<text x="137" y="11" fill="#00e676" font-family="monospace" font-size="8">★</text>
+
+<rect x="0" y="18" width="160" height="96" fill="#001b2d"/><circle cx="43" cy="43" r="5" fill="#f80000"/><circle cx="91" cy="63" r="5" fill="#fd8010"/><path d="M121 36c7 5 7 10 0 15-7-5-7-10 0-15z" fill="#ffe000"/><circle cx="66" cy="85" r="5" fill="#f80000"/>
+<path d="M65 102h30l-4 12H69z" fill="#ffe000"/><path d="M70 102l-7-7M90 102l7-7" stroke="#ffffff" stroke-width="3"/><text x="8" y="26" fill="#f80000" font-family="monospace" font-size="8">L:2</text>
+<text x="4" y="124" fill="#00ffff" font-family="monospace" font-size="7">L/R:MOVE B:EXIT</text>
+</svg>
